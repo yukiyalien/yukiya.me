@@ -40,10 +40,10 @@ permalink: "blog/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber + 1 
 
         {% if posts and posts.length %}
         <ul class="blog-index-list">
-          {% for post in posts | reverse %}
+          {% for post in posts %}
           <li class="blog-index-item">
             <div class="blog-index-item-date">
-              <time datetime="{{ post.date }}">{{ post.date | jpDateShort }}</time>
+              <time datetime="{{ post.date | htmlDate }}">{{ post.date | jpDateShort }}</time>
             </div>
             <div class="blog-index-item-body">
               <a href="{{ post.url }}" class="blog-index-item-title">{{ post.data.title }}</a>
