@@ -11,7 +11,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("img");
 
   eleventyConfig.addCollection("posts", (collectionApi) => {
-    return collectionApi.getFilteredByGlob("src/posts/*.md");
+    return collectionApi
+      .getFilteredByGlob("src/posts/*.md")
+      .sort((a, b) => b.date - a.date);
   });
 
   eleventyConfig.addFilter("jpDate", (dateObj) => {
@@ -34,6 +36,26 @@ module.exports = function (eleventyConfig) {
         : DateTime.fromJSDate(dateObj, { zone: "Asia/Tokyo" });
     if (!dt.isValid) return "";
     return dt.toFormat("yyyy-LL-dd (ccc)");
+  });
+
+  eleventyConfig.addFilter("htmlDate", (dateObj) => {
+    if (!dateObj) return "";
+    const dt =
+      typeof dateObj === "string"
+        ? DateTime.fromISO(dateObj).setZone("Asia/Tokyo")
+        : DateTime.fromJSDate(dateObj, { zone: "Asia/Tokyo" });
+    if (!dt.isValid) return "";
+    return dt.toFormat("yyyy-LL-dd");
+  });
+
+  eleventyConfig.addFilter("htmlDateTime", (dateObj) => {
+    if (!dateObj) return "";
+    const dt =
+      typeof dateObj === "string"
+        ? DateTime.fromISO(dateObj).setZone("Asia/Tokyo")
+        : DateTime.fromJSDate(dateObj, { zone: "Asia/Tokyo" });
+    if (!dt.isValid) return "";
+    return dt.toISO({ suppressMilliseconds: true });
   });
 
   eleventyConfig.addFilter("excerpt", (html, maxLength = 120) => {
@@ -63,4 +85,3 @@ module.exports = function (eleventyConfig) {
     markdownTemplateEngine: "njk"
   };
 };
-
